@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: project-manager
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/project_manager}
+    username: ${DB_USERNAME:pmdba}
+    password: ${DB_PASSWORD:pmdba}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+project-manager:
+  members-api:
+    base-url: http://localhost:8080/external/api

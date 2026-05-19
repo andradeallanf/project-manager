@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:project_manager;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+  security:
+    user:
+      name: admin
+      password: admin
+
+project-manager:
+  members-api:
+    base-url: http://localhost:0/external/api

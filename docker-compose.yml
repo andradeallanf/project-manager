@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: project-manager-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: project_manager
+      POSTGRES_USER: pmdba
+      POSTGRES_PASSWORD: pmdba
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d project_manager"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
